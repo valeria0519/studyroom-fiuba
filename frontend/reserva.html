@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Nueva reserva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/reserva.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <a href="salas.html" class="sidebar-logo">
+      <div class="logo-mark">SR</div>
+      <div>
+        <div class="sidebar-logo-text">StudyRoom FIUBA</div>
+        <div class="sidebar-logo-sub">Sistema de reservas</div>
+      </div>
+    </a>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Navegación</div>
+      <a href="salas.html" class="sidebar-item"><span class="si-icon">🏛️</span> Salas disponibles</a>
+      <a href="reserva.html" class="sidebar-item active"><span class="si-icon">📅</span> Nueva reserva</a>
+      <a href="confirmacion.html" class="sidebar-item"><span class="si-icon">📋</span> Mis reservas</a>
+      <a href="perfil.html" class="sidebar-item"><span class="si-icon">👤</span> Mi perfil</a>
+    </div>
+    <div class="sidebar-puntaje">
+      <div><div class="puntaje-label">Tu puntaje</div><span class="puntaje-badge" id="sidebar-puntaje">— pts</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="login.html" class="sidebar-item"><span class="si-icon">🚪</span> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="page-content">
+    <div class="topbar">
+      <div class="topbar-title">Nueva reserva</div>
+      <div class="topbar-right">
+        <a href="perfil.html" class="user-chip">
+          <div class="user-avatar" id="topbar-avatar">—</div>
+          <span class="user-name" id="topbar-nombre">Usuario</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="main-area">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Nueva reserva</h1>
+          <p class="page-sub">Seleccioná una sala y completá los datos</p>
+        </div>
+        <a href="salas.html" class="btn-secondary">← Volver a salas</a>
+      </div>
+
+      <div class="reserva-layout">
+
+        <!-- Columna formulario -->
+        <div class="reserva-form-col">
+
+          <div class="form-card">
+            <div class="form-card-title">🏛️ Sala</div>
+            <div class="form-group">
+              <label class="form-label" for="sel-sala">Sala a reservar</label>
+              <select class="form-input-field" id="sel-sala" onchange="onSalaChange()">
+                <option value="">Seleccioná una sala...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-title">📅 Fecha y personas</div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="inp-fecha">Fecha</label>
+                <input class="form-input-field" id="inp-fecha" type="date" onchange="onFechaChange()">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inp-personas">Personas</label>
+                <input class="form-input-field" id="inp-personas" type="number" min="1" max="50" value="4" onchange="validarPersonas()">
+              </div>
+            </div>
+            <div class="val-msg val-ok hidden" id="val-cap">✓ Capacidad válida</div>
+            <div class="val-msg val-warn hidden" id="val-cap-error">✗ Supera la capacidad</div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-title">🕐 Horario</div>
+            <div class="form-group">
+              <label class="form-label">Seleccioná una franja horaria</label>
+              <div class="time-slots" id="time-slots"></div>
+            </div>
+            <div class="val-msg val-ok hidden" id="val-hora">✓ Horario disponible</div>
+          </div>
+
+          <div class="form-card">
+            <div class="form-card-title">📝 Datos adicionales</div>
+            <div class="form-group">
+              <label class="form-label" for="inp-motivo">Motivo de la reserva</label>
+              <input class="form-input-field" id="inp-motivo" type="text" placeholder="Ej: TP Final Sistemas Operativos">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inp-obs">Observaciones (opcional)</label>
+              <input class="form-input-field" id="inp-obs" type="text" placeholder="Equipamiento adicional, etc.">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Columna resumen -->
+        <div class="resumen-col">
+          <div class="resumen-card">
+            <div class="resumen-title">Resumen de reserva</div>
+
+            <div class="resumen-rows">
+              <div class="resumen-row">
+                <span class="resumen-key">Sala</span>
+                <span class="resumen-val hl" id="res-sala">—</span>
+              </div>
+              <div class="resumen-row">
+                <span class="resumen-key">Ubicación</span>
+                <span class="resumen-val" id="res-loc">—</span>
+              </div>
+              <div class="resumen-row">
+                <span class="resumen-key">Fecha</span>
+                <span class="resumen-val" id="res-fecha">—</span>
+              </div>
+              <div class="resumen-row">
+                <span class="resumen-key">Horario</span>
+                <span class="resumen-val hl" id="res-hora">—</span>
+              </div>
+              <div class="resumen-row">
+                <span class="resumen-key">Personas</span>
+                <span class="resumen-val" id="res-per">—</span>
+              </div>
+            </div>
+
+            <div class="estado-section">
+              <div class="estado-label">Estado inicial</div>
+              <div class="estado-flow">
+                <span class="estado-node estado-pending">pendiente</span>
+                <span class="estado-arrow">→</span>
+                <span class="estado-node estado-muted">en curso</span>
+                <span class="estado-arrow">→</span>
+                <span class="estado-node estado-muted">finalizada</span>
+              </div>
+            </div>
+
+            <div class="error-msg hidden" id="form-error">⚠ Completá todos los campos.</div>
+
+            <button class="btn-primary btn-confirmar" id="btn-confirmar" onclick="confirmarReserva()">
+              Confirmar reserva →
+            </button>
+            <a href="salas.html" class="btn-cancelar">Cancelar</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/reserva.js"></script>
+</body>
+</html>

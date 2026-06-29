@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Salas disponibles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/salas.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <a href="salas.html" class="sidebar-logo">
+      <div class="logo-mark">SR</div>
+      <div>
+        <div class="sidebar-logo-text">StudyRoom FIUBA</div>
+        <div class="sidebar-logo-sub">Sistema de reservas</div>
+      </div>
+    </a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Navegación</div>
+      <a href="salas.html" class="sidebar-item active">
+        <span class="si-icon">🏛️</span> Salas disponibles
+      </a>
+      <a href="reserva.html" class="sidebar-item">
+        <span class="si-icon">📅</span> Nueva reserva
+      </a>
+      <a href="confirmacion.html" class="sidebar-item">
+        <span class="si-icon">📋</span> Mis reservas
+      </a>
+      <a href="perfil.html" class="sidebar-item">
+        <span class="si-icon">👤</span> Mi perfil
+      </a>
+    </div>
+
+    <div class="sidebar-puntaje">
+      <div>
+        <div class="puntaje-label">Tu puntaje</div>
+        <span class="puntaje-badge" id="sidebar-puntaje">— pts</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="sidebar-item">
+        <span class="si-icon">🚪</span> Cerrar sesión
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── CONTENIDO ──────────────────────────────────────── -->
+  <div class="page-content">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title">Salas disponibles</div>
+      <div class="topbar-right">
+        <a href="perfil.html" class="user-chip" id="user-chip">
+          <div class="user-avatar" id="topbar-avatar">—</div>
+          <span class="user-name" id="topbar-nombre">Usuario</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main-area">
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Salas disponibles</h1>
+          <p class="page-sub" id="fecha-label">Cargando...</p>
+        </div>
+        <a href="reserva.html" class="btn-primary">+ Nueva reserva</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num stat-ok" id="stat-libres">—</div>
+          <div class="stat-label">Libres ahora</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num stat-warning" id="stat-ocupadas">—</div>
+          <div class="stat-label">Ocupadas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num stat-error" id="stat-mant">—</div>
+          <div class="stat-label">Mantenimiento</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num stat-info" id="stat-total">—</div>
+          <div class="stat-label">Total de salas</div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filter-bar">
+        <input class="filter-input" type="date" id="filtro-fecha">
+        <select class="filter-input" id="filtro-cap">
+          <option value="0">Capacidad: todos</option>
+          <option value="4">Cap. ≥ 4</option>
+          <option value="6">Cap. ≥ 6</option>
+          <option value="10">Cap. ≥ 10</option>
+        </select>
+        <select class="filter-input" id="filtro-estado">
+          <option value="todos">Todos los estados</option>
+          <option value="disponible">Solo disponibles</option>
+        </select>
+        <span class="filter-count" id="resultado-count"></span>
+      </div>
+
+      <!-- Grid de salas -->
+      <div class="rooms-grid" id="rooms-grid"></div>
+
+      <!-- Empty state -->
+      <div class="empty-state hidden" id="empty-state"></div>
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">Sin resultados</div>
+        <p class="empty-sub">No hay salas que coincidan con los filtros.</p>
+        <button class="btn-primary" onclick="resetFiltros()">Limpiar filtros</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/salas.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyRoom FIUBA — Mi perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/shared.css" />
+    <link rel="stylesheet" href="style/perfil.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <a href="salas.html" class="sidebar-logo">
+          <div class="logo-mark">SR</div>
+          <div>
+            <div class="sidebar-logo-text">StudyRoom FIUBA</div>
+            <div class="sidebar-logo-sub">Sistema de reservas</div>
+          </div>
+        </a>
+        <div class="sidebar-section">
+          <div class="sidebar-section-label">Navegación</div>
+          <a href="salas.html" class="sidebar-item"
+            ><span class="si-icon">🏛️</span> Salas disponibles</a
+          >
+          <a href="reserva.html" class="sidebar-item"
+            ><span class="si-icon">📅</span> Nueva reserva</a
+          >
+          <a href="confirmacion.html" class="sidebar-item"
+            ><span class="si-icon">📋</span> Mis reservas</a
+          >
+          <a href="perfil.html" class="sidebar-item active"
+            ><span class="si-icon">👤</span> Mi perfil</a
+          >
+        </div>
+        <div class="sidebar-puntaje">
+          <div>
+            <div class="puntaje-label">Tu puntaje</div>
+            <span class="puntaje-badge" id="sidebar-puntaje">— pts</span>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <a href="login.html" class="sidebar-item"
+            ><span class="si-icon">🚪</span> Cerrar sesión</a
+          >
+        </div>
+      </aside>
+
+      <div class="page-content">
+        <div class="topbar">
+          <div class="topbar-title">Mi perfil</div>
+          <div class="topbar-right">
+            <div class="user-chip">
+              <div class="user-avatar" id="topbar-avatar">—</div>
+              <span class="user-name" id="topbar-nombre">Usuario</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-area">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Mi perfil</h1>
+              <p class="page-sub">
+                Editá tus datos personales y mirá tu historial
+              </p>
+            </div>
+          </div>
+
+          <div class="perfil-layout">
+            <!-- Card lateral izquierda -->
+            <div>
+              <div class="perfil-sidebar-card">
+                <div class="perfil-avatar" id="p-avatar">—</div>
+                <div class="perfil-nombre" id="p-nombre">Cargando...</div>
+                <div class="perfil-usuario" id="p-usuario">@usuario</div>
+
+                <!-- Nivel de acceso -->
+                <div class="perfil-nivel nivel-normal" id="p-nivel">NORMAL</div>
+
+                <!-- Puntaje -->
+                <div class="puntaje-section">
+                  <div class="puntaje-label">Puntaje actual</div>
+                  <div class="puntaje-valor" id="p-puntaje">—</div>
+                  <div class="puntaje-bar">
+                    <div
+                      class="puntaje-fill"
+                      id="p-puntaje-bar"
+                      
+                    ></div>
+                  </div>
+                  <div class="puntaje-escala">
+                    <span>0</span>
+                    <span>80 Normal</span>
+                    <span>150 Premium</span>
+                  </div>
+                </div>
+
+                <!-- Datos de solo lectura -->
+                <div class="perfil-meta">
+                  <div class="perfil-meta-item">
+                    <span class="perfil-meta-key">Rol</span>
+                    <span class="perfil-meta-val" id="p-rol">—</span>
+                  </div>
+                  <div class="perfil-meta-item">
+                    <span class="perfil-meta-key">Email</span>
+                    <span
+                      class="perfil-meta-val"
+                      id="p-email"
+                      class="perfil-email"
+                      >—</span
+                    >
+                  </div>
+                  <div class="perfil-meta-item">
+                    <span class="perfil-meta-key">Miembro desde</span>
+                    <span class="perfil-meta-val" id="p-desde">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Info de acceso -->
+              <div class="card" class="perfil-access-card">
+                <div
+                  class="perfil-access-title"
+                >
+                  ℹ️ Niveles de acceso
+                </div>
+                <div
+                  class="perfil-access-text"
+                >
+                  <div>
+                    🥇 <strong class="text-naranja">PREMIUM</strong> ≥
+                    150 pts → Todas las salas
+                  </div>
+                  <div>
+                    🥈 <strong class="text-ok">NORMAL</strong> ≥ 80 pts
+                    → Salas estándar
+                  </div>
+                  <div>
+                    🔴
+                    <strong class="text-error">RESTRINGIDO</strong>
+                    &lt; 80 pts → Solo básicas
+                  </div>
+                  <div
+                    class="perfil-access-rules"
+                  >
+                    Si rompés equipamiento:
+                    <strong class="text-error">−20 pts</strong><br />
+                    Si calificás una sala:
+                    <strong class="text-ok">+5 pts</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna principal de edición -->
+            <div class="perfil-main-col">
+              <!-- Formulario de edición -->
+              <div class="edit-card">
+                <div class="edit-card-title">✏️ Editar datos personales</div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="edit-nombre"
+                      >Nombre completo</label
+                    >
+                    <input
+                      class="form-input"
+                      id="edit-nombre"
+                      type="text"
+                      placeholder="Tu nombre completo"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="edit-usuario"
+                      >Nombre de usuario</label
+                    >
+                    <input
+                      class="form-input input-readonly"
+                      id="edit-usuario"
+                      type="text"
+                      readonly
+                      title="El usuario no se puede cambiar"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="edit-email"
+                    >Email universitario</label
+                  >
+                  <input
+                    class="form-input input-readonly"
+                    id="edit-email"
+                    type="email"
+                    readonly
+                    title="El email no se puede cambiar"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="edit-telefono"
+                    >Número de teléfono</label
+                  >
+                  <input
+                    class="form-input"
+                    id="edit-telefono"
+                    type="tel"
+                    placeholder="Ej: 11-4521-3322"
+                  />
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn-primary" onclick="guardarPerfil()">
+                    Guardar cambios
+                  </button>
+                  <button class="btn-outline" onclick="cancelarEdicion()">
+                    Cancelar
+                  </button>
+                </div>
+
+                <div class="success-msg" id="success-msg">
+                  ✅ Cambios guardados correctamente
+                </div>
+              </div>
+
+              <!-- Cambiar contraseña -->
+              <div class="edit-card">
+                <div class="edit-card-title">🔒 Cambiar contraseña</div>
+
+                <div class="form-group">
+                  <label class="form-label" for="pass-actual"
+                    >Contraseña actual</label
+                  >
+                  <input
+                    class="form-input"
+                    id="pass-actual"
+                    type="password"
+                    placeholder="••••••••"
+                  />
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="pass-nueva"
+                      >Nueva contraseña</label
+                    >
+                    <input
+                      class="form-input"
+                      id="pass-nueva"
+                      type="password"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="pass-repetir"
+                      >Repetir contraseña</label
+                    >
+                    <input
+                      class="form-input"
+                      id="pass-repetir"
+                      type="password"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                </div>
+
+                <div
+                  id="pass-error"
+                  class="pass-msg pass-msg-error"
+                ></div>
+                <div
+                  id="pass-ok"
+                  class="pass-msg pass-msg-ok"
+                >
+                  ✅ Contraseña actualizada
+                </div>
+
+                <div class="perfil-access-card">
+                  <button class="btn-secondary" onclick="cambiarPassword()">
+                    Actualizar contraseña
+                  </button>
+                </div>
+              </div>
+
+              <!-- Historial de reservas -->
+              <div class="edit-card">
+                <div class="edit-card-title">📋 Últimas reservas</div>
+                <div id="historial-perfil">
+                  <div
+                    class="historial-loading"
+                  >
+                    Cargando reservas...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/perfil.js"></script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+/* ============================================================
+  LOGIN.CSS — Página de inicio de sesión
+  
+  Este archivo da estilo SOLO a la página login.html.
+  Se divide en dos paneles lado a lado:
+  
+  ┌────────────────────────┬────────────────┐
+  │                        │                │
+  │   Panel izquierdo      │  Panel derecho │
+  │   (oscuro, branding)   │  (formulario)  │
+  │                        │                │
+  └────────────────────────┴────────────────┘
+============================================================ */
+
+
+/* ── CONTENEDOR PRINCIPAL ────────────────────────────────────
+  display: grid con dos columnas:
+  - "1fr" = ocupa todo el espacio disponible (panel izq.)
+  - "420px" = exactamente 420 píxeles (panel der.)
+*/
+.login-wrap {
+display: grid;
+grid-template-columns: 1fr 420px;
+min-height: 100vh;
+width: 100%;
+}
+
+
+/* ── PANEL IZQUIERDO ─────────────────────────────────────────
+  Fondo azul oscuro con el hero text grande.
+  position: relative nos permite poner el círculo decorativo
+  con position: absolute adentro.
+*/
+.login-left {
+background: var(--fondo-sidebar); /* azul oscuro */
+display: flex;
+flex-direction: column;
+justify-content: center;          /* centra verticalmente */
+padding: 4rem 3rem;
+position: relative;
+overflow: hidden;                 /* el círculo no se sale del panel */
+}
+
+/* Círculo decorativo: elemento visual de fondo
+  Se genera con el pseudoelemento ::before (no existe en el HTML,
+  solo en CSS). El truco es que no necesitamos un div extra. */
+.login-left::before {
+content: '';            /* requerido para que aparezca */
+position: absolute;
+width: 500px;
+height: 500px;
+border-radius: 50%;
+background: rgba(56, 189, 248, 0.07); /* celeste muy transparente */
+top: -100px;
+right: -100px;
+}
+
+/* Todo lo que va arriba del círculo decorativo necesita
+  position: relative y z-index para aparecer encima */
+.login-brand {
+position: relative;
+z-index: 1;
+}
+
+/* Pequeña etiqueta "FACULTAD DE INGENIERÍA UBA" */
+.login-eyebrow {
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--celeste);
+margin-bottom: 1.5rem;
+}
+
+/* Título grande: "Reservá tu sala de estudio en segundos." */
+.login-hero {
+font-size: clamp(2rem, 4vw, 3.2rem); /* clamp: tamaño flexible entre min y max */
+font-weight: 900;
+color: #ffffff;
+line-height: 1.1;
+letter-spacing: -0.02em;
+margin-bottom: 1.5rem;
+}
+
+/* Descripción debajo del título */
+.login-description {
+font-size: 1rem;
+color: rgba(255, 255, 255, 0.6);
+line-height: 1.7;
+max-width: 480px;
+}
+
+/* Lista de features con íconos */
+.login-features {
+margin-top: 3rem;
+display: flex;
+flex-direction: column;
+gap: 1rem;
+position: relative;
+z-index: 1;
+}
+
+/* Cada feature: ícono + texto */
+.login-feature {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 14px 16px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-radius: var(--radio-medio);
+}
+
+.feat-icon  { font-size: 18px; }
+.feat-title { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+.feat-desc  { font-size: 11px; color: rgba(255, 255, 255, 0.45); }
+
+
+/* ── PANEL DERECHO (formulario) ──────────────────────────────
+  Fondo blanco, centrado vertical y horizontal.
+  border-left: separador sutil entre ambos paneles.
+*/
+.login-right {
+background: #ffffff;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 3rem 2.5rem;
+border-left: 1px solid var(--borde);
+}
+
+/* Contenedor del formulario, con ancho máximo */
+.login-card {
+width: 100%;
+max-width: 360px;
+}
+
+/* "Bienvenido" */
+.login-card-title {
+font-size: 1.6rem;
+font-weight: 800;
+color: var(--texto);
+margin-bottom: 4px;
+}
+
+/* "Ingresá con tu cuenta universitaria FIUBA" */
+.login-card-sub {
+font-size: 0.85rem;
+color: var(--texto-suave);
+margin-bottom: 1.75rem;
+}
+
+
+/* ── TABS DE ROL (Estudiante / Administrador) ────────────────
+  Dos botones que parecen tabs para elegir el tipo de usuario.
+  El tab activo se pone azul.
+*/
+.role-tabs {
+display: flex;
+background: var(--fondo);
+border-radius: var(--radio-medio);
+padding: 4px;
+gap: 4px;
+margin-bottom: 1.5rem;
+border: 1px solid var(--borde);
+}
+
+.role-tab {
+flex: 1;                          /* ambos tabs ocupan el mismo espacio */
+padding: 8px;
+font-size: 12.5px;
+font-weight: 500;
+border: none;
+background: none;
+cursor: pointer;
+border-radius: var(--radio-chico);
+color: var(--texto-suave);
+transition: background 0.15s, color 0.15s;
+}
+
+/* Tab activo = Estudiante (azul) */
+.role-tab.active-student {
+background: var(--azul);
+color: #fff;
+box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+}
+
+/* Tab activo = Administrador (naranja) */
+.role-tab.active-admin {
+background: var(--naranja);
+color: var(--azul);
+box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+}
+
+
+/* ── BOTÓN DE INGRESAR ───────────────────────────────────────*/
+.btn-login {
+width: 100%;           /* ocupa todo el ancho del form */
+padding: 12px;
+border: none;
+border-radius: var(--radio-medio);
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+transition: background 0.15s, transform 0.15s;
+margin-top: 0.75rem;
+letter-spacing: 0.01em;
+}
+
+/* Botón azul para estudiante */
+.btn-student {
+background: var(--azul);
+color: #fff;
+}
+
+.btn-student:hover {
+background: var(--azul-hover);
+transform: translateY(-1px);
+box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+}
+
+/* Botón naranja para administrador */
+.btn-admin-login {
+background: var(--naranja);
+color: var(--azul);
+}
+
+.btn-admin-login:hover {
+background: #FCD34D;
+transform: translateY(-1px);
+}
+
+
+/* ── LINK "¿Olvidaste tu contraseña?" ───────────────────────*/
+.forgot {
+display: block;
+text-align: right;
+font-size: 11px;
+color: var(--texto-suave);
+margin-top: 4px;
+cursor: pointer;
+text-decoration: none;
+transition: color 0.15s;
+}
+
+.forgot:hover {
+color: var(--azul);
+}
+
+
+/* ── SEPARADOR ───────────────────────────────────────────────*/
+.login-divider {
+text-align: center;
+font-size: 11px;
+color: var(--texto-suave);
+margin: 1.25rem 0;
+}
+
+/* ── PIE DEL FORMULARIO ──────────────────────────────────────*/
+.login-footer {
+font-size: 11px;
+color: var(--texto-suave);
+text-align: center;
+}
+
+.footer-email {
+color: var(--azul);
+}
+
+
+/* ── MENSAJE DE ERROR ────────────────────────────────────────
+  Por defecto está oculto (display: none).
+  Con la clase .show se vuelve visible.
+*/
+.error-msg-login {
+background: var(--error-light);
+color: var(--error);
+border: 1px solid #FECACA;
+border-radius: var(--radio-chico);
+padding: 8px 12px;
+font-size: 12px;
+margin-bottom: 0.75rem;
+display: none;
+}
+
+.error-msg-login.show {
+display: block;
+}
+
+
+/* ── RESPONSIVE (móvil) ──────────────────────────────────────
+  En pantallas chicas ocultamos el panel izquierdo y el form
+  ocupa toda la pantalla.
+*/
+@media (max-width: 768px) {
+.login-wrap {
+  grid-template-columns: 1fr; /* una sola columna */
+}
+
+.login-left {
+  display: none; /* ocultamos el panel de branding en móvil */
+}
+
+.login-right {
+  padding: 2rem 1.5rem;
+}
+}

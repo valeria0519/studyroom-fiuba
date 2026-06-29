@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyRoom FIUBA — Mis reservas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/shared.css">
+<link rel="stylesheet" href="style/confirmacion.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <a href="salas.html" class="sidebar-logo">
+      <div class="logo-mark">SR</div>
+      <div>
+        <div class="sidebar-logo-text">StudyRoom FIUBA</div>
+        <div class="sidebar-logo-sub">Sistema de reservas</div>
+      </div>
+    </a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Navegación</div>
+      <a href="salas.html" class="sidebar-item"><span class="si-icon">🏛️</span> Salas disponibles</a>
+      <a href="reserva.html" class="sidebar-item"><span class="si-icon">📅</span> Nueva reserva</a>
+      <a href="confirmacion.html" class="sidebar-item active"><span class="si-icon">📋</span> Mis reservas</a>
+      <a href="perfil.html" class="sidebar-item"><span class="si-icon">👤</span> Mi perfil</a>
+    </div>
+
+    <div class="sidebar-puntaje">
+      <div>
+        <div class="puntaje-label">Tu puntaje</div>
+        <span class="puntaje-badge" id="sidebar-puntaje">— pts</span>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="login.html" class="sidebar-item"><span class="si-icon">🚪</span> Cerrar sesión</a>
+    </div>
+  </aside>
+
+  <div class="page-content">
+    <div class="topbar">
+      <div class="topbar-title">Mis reservas</div>
+
+      <div class="topbar-right">
+        <a href="perfil.html" class="user-chip">
+          <div class="user-avatar" id="topbar-avatar">—</div>
+          <span class="user-name" id="topbar-nombre">Usuario</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="main-area confirm-main">
+
+      <!-- Card de la última reserva creada -->
+      <div class="confirm-card hidden" id="confirm-card">
+        <div class="confirm-icon">✓</div>
+
+        <h1 class="confirm-title">¡Reserva creada!</h1>
+        <p class="confirm-sub">Tu turno fue registrado correctamente.</p>
+
+        <div class="confirm-badge">
+          <div class="badge-dot-state"></div>
+          Estado: pendiente de confirmación
+        </div>
+
+        <div class="confirm-details" id="confirm-details"></div>
+
+        <div class="estado-flow-confirm">
+          <div class="estado-item active-state">
+            <div class="estado-circle">1</div>
+            <div class="estado-info">
+              <div class="estado-nombre">Pendiente</div>
+              <div class="estado-desc">Reserva registrada</div>
+            </div>
+          </div>
+
+          <div class="estado-line"></div>
+
+          <div class="estado-item">
+            <div class="estado-circle muted-circle">2</div>
+            <div class="estado-info">
+              <div class="estado-nombre muted-text">En curso</div>
+              <div class="estado-desc">Usando la sala</div>
+            </div>
+          </div>
+
+          <div class="estado-line"></div>
+
+          <div class="estado-item">
+            <div class="estado-circle muted-circle">3</div>
+            <div class="estado-info">
+              <div class="estado-nombre muted-text">Finalizada</div>
+              <div class="estado-desc">Uso completado</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <a href="reserva.html" class="btn-secondary">Nueva reserva</a>
+          <a href="salas.html" class="btn-primary">Ver salas →</a>
+        </div>
+      </div>
+
+      <!-- Historial completo -->
+      <div class="historial-section">
+        <div class="historial-title">📋 Mis reservas activas</div>
+
+        <div class="historial-list" id="historial-list">
+          <div class="loading-reservas">Cargando reservas...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/confirmacion.js"></script>
+</body>
+</html>

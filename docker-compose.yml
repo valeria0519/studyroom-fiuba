@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+
+  # ── Base de datos PostgreSQL ──────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: studyroom_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     studyroom
+      POSTGRES_PASSWORD: studyroom123
+      POSTGRES_DB:       studyroom
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studyroom"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Backend Node.js / Express ─────────────────────────────
+  backend:
+    build: ./backend
+    container_name: studyroom_api
+    restart: unless-stopped
+    environment:
+      DB_HOST:     db
+      DB_PORT:     5432
+      DB_USER:     studyroom
+      DB_PASSWORD: studyroom123
+      DB_NAME:     studyroom
+      PORT:        3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # ── Frontend estático (nginx) ─────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: studyroom_web
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:

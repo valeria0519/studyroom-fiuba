@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyRoom FIUBA — Ingresar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/shared.css">
+  <link rel="stylesheet" href="style/login.css">
+</head>
+<body class="login-body">
+
+<div class="login-wrap">
+
+  <!-- ══════════════════════════════════════════════════════
+       PANEL IZQUIERDO: branding y hero text
+       Igual que en la imagen de referencia:
+       - Etiqueta "FACULTAD DE INGENIERÍA UBA" arriba
+       - Título enorme en blanco
+       - Descripción debajo
+       ══════════════════════════════════════════════════════ -->
+  <div class="login-left">
+    <div class="login-brand">
+
+      <div class="login-eyebrow">Facultad de Ingeniería UBA</div>
+
+      <h1 class="login-hero">
+        Reservá tu sala de estudio en segundos.
+      </h1>
+
+      <p class="login-description">
+        StudyRoom digitaliza la gestión de salas: disponibilidad en tiempo
+        real, estados, reglas de validación y administración de espacios
+        universitarios.
+      </p>
+    </div>
+
+    <!-- Features (se pueden mostrar u ocultar según el diseño final) -->
+    <div class="login-features">
+      <div class="login-feature">
+        <span class="feat-icon">🏛️</span>
+        <div>
+          <div class="feat-title">Reservá salas al instante</div>
+          <div class="feat-desc">Elegí sala, horario y confirmá en segundos</div>
+        </div>
+      </div>
+      <div class="login-feature">
+        <span class="feat-icon">⭐</span>
+        <div>
+          <div class="feat-title">Ranking de aulas</div>
+          <div class="feat-desc">Calificá las salas y mirá las mejor puntuadas</div>
+        </div>
+      </div>
+      <div class="login-feature">
+        <span class="feat-icon">🏆</span>
+        <div>
+          <div class="feat-title">Sistema de puntaje</div>
+          <div class="feat-desc">Más puntaje = acceso a mejores aulas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       PANEL DERECHO: formulario de ingreso
+       ══════════════════════════════════════════════════════ -->
+  <div class="login-right">
+    <div class="login-card">
+
+      <div class="login-card-title">Bienvenido</div>
+      <div class="login-card-sub">Ingresá con tu cuenta universitaria FIUBA</div>
+
+      <!-- Selector de rol (Estudiante / Administrador) -->
+      <div class="role-tabs">
+        <button class="role-tab active-student" id="tab-student" onclick="selectRole('student')">
+          🎓 Estudiante
+        </button>
+        <button class="role-tab" id="tab-admin" onclick="selectRole('admin')">
+          🏛️ Administrador
+        </button>
+      </div>
+
+      <!-- Mensaje de error (oculto por defecto) -->
+      <div class="error-msg-login" id="error-msg">
+        ⚠ Completá todos los campos para continuar.
+      </div>
+
+      <!-- Campo email -->
+      <div class="form-group">
+        <label class="form-label" for="input-email">Email universitario</label>
+        <input
+          class="form-input"
+          id="input-email"
+          type="email"
+          placeholder="nombre@fi.uba.ar"
+          autocomplete="email"
+        >
+      </div>
+
+      <!-- Campo contraseña -->
+      <div class="form-group">
+        <label class="form-label" for="input-password">Contraseña</label>
+        <input
+          class="form-input"
+          id="input-password"
+          type="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+        >
+        <a class="forgot" href="#">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <!-- Botón ingresar -->
+      <button class="btn-login btn-student" id="btn-login" onclick="handleLogin()">
+        Ingresar al sistema →
+      </button>
+
+      <div class="login-divider">acceso restringido · solo usuarios FIUBA</div>
+
+      <p class="login-footer">
+        ¿Problemas? Escribinos a <span class="footer-email">soporte@fi.uba.ar</span>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
