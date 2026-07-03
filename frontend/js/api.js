@@ -90,6 +90,17 @@ const StudyRoomAPI = {
     return res.json();
   },
 
+  async editarReserva(id, data) {
+    const res = await fetch(`${API_URL}/reservas/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Error al editar reserva');
+    return json;
+  },
+
   // ── USUARIOS ───────────────────────────────────────────────
 
   async getUsuarios() {
@@ -107,6 +118,13 @@ const StudyRoomAPI = {
     return res.json();
   },
 
+  async eliminarUsuario(idUsuario) {
+    const res = await fetch(`${API_URL}/usuarios/${idUsuario}`, { method: 'DELETE' });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Error al eliminar usuario');
+    return json;
+  },
+
   // ── EQUIPAMIENTO ───────────────────────────────────────────
 
   async reportarRoto(idEquipo) {
@@ -116,6 +134,35 @@ const StudyRoomAPI = {
     });
     const json = await res.json();
     if (!res.ok) throw new Error(json.error || 'Error al reportar');
+    return json;
+  },
+
+  async crearObjeto(data) {
+    const res = await fetch(`${API_URL}/equipamiento`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Error al crear objeto');
+    return json;
+  },
+
+  async editarObjeto(idEquipo, data) {
+    const res = await fetch(`${API_URL}/equipamiento/${idEquipo}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Error al editar objeto');
+    return json;
+  },
+
+  async eliminarObjeto(idEquipo) {
+    const res = await fetch(`${API_URL}/equipamiento/${idEquipo}`, { method: 'DELETE' });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Error al eliminar objeto');
     return json;
   },
 
@@ -178,4 +225,23 @@ StudyRoomAPI.actualizarUsuario = async function(id, data) {
   const json = await res.json();
   if (!res.ok) throw new Error(json.error || 'Error al actualizar');
   return json;
+};
+
+// Alias publicos en espanol para que las vistas nuevas y futuras tengan una API
+// unica y descriptiva. Este archivo es el unico punto de conexion fetch al backend.
+StudyRoomAPI.obtenerSalones = StudyRoomAPI.getSalones.bind(StudyRoomAPI);
+StudyRoomAPI.obtenerSalon = StudyRoomAPI.getSalon.bind(StudyRoomAPI);
+StudyRoomAPI.obtenerReservas = StudyRoomAPI.getReservas.bind(StudyRoomAPI);
+StudyRoomAPI.obtenerReservasUsuario = StudyRoomAPI.getReservasUsuario.bind(StudyRoomAPI);
+StudyRoomAPI.obtenerUsuarioActual = StudyRoomAPI.usuarioActual.bind(StudyRoomAPI);
+StudyRoomAPI.obtenerUsuarios = StudyRoomAPI.getUsuarios.bind(StudyRoomAPI);
+StudyRoomAPI.actualizarSalon = StudyRoomAPI.editarSalon.bind(StudyRoomAPI);
+StudyRoomAPI.cancelarReserva = (id) => StudyRoomAPI.cambiarEstadoReserva(id, 'cancelada');
+
+StudyRoomAPI.login = async function(email, password, rol = 'usuario') {
+  const usuarios = await StudyRoomAPI.getUsuarios();
+  const usuario = usuarios.find((u) => u.email === email && (!rol || u.rol === rol));
+  if (!usuario || !password) throw new Error('Credenciales invalidas');
+  sessionStorage.setItem('usuario', JSON.stringify(usuario));
+  return usuario;
 };

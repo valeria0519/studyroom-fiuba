@@ -50,7 +50,7 @@ function handleLogin() {
       id: 1, nombre: 'Valeria Huertas', usuario: 'vhuertas',
       email: 'v.huertas@fi.uba.ar', puntaje: 130, rol: 'usuario'
     }));
-    window.location.href = 'salas.html';
+    window.location.href = 'usuario.html';
   }
 }
 

@@ -1,221 +1,87 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyRoom FIUBA — Panel Administrador</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style/shared.css">
-<link rel="stylesheet" href="style/admin.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyRoom FIUBA — Panel Administrador</title>
+
+  <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
-<div class="app-layout">
+  <div id="app" class="app-layout">
 
-  <!-- SIDEBAR ADMIN -->
-  <aside class="sidebar sidebar-admin">
-    <a href="admin.html" class="sidebar-logo">
-      <div class="logo-mark" style="background:var(--naranja);color:var(--azul);">SR</div>
-      <div>
-        <div class="sidebar-logo-text">StudyRoom FIUBA</div>
-        <div class="sidebar-logo-sub"><span class="admin-tag">ADMIN</span></div>
-      </div>
-    </a>
+    <aside class="sidebar sidebar-admin">
 
-    <div class="sidebar-section">
-      <div class="sidebar-section-label">Gestión</div>
-      <button class="sidebar-item active" onclick="showTab('reservas')" id="sb-reservas">
-        <span class="si-icon">📋</span> Reservas
-      </button>
-      <button class="sidebar-item" onclick="showTab('salas')" id="sb-salas">
-        <span class="si-icon">🏛️</span> Salas
-      </button>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-section-label">Rankings</div>
-      <button class="sidebar-item" onclick="showTab('ranking_salas')" id="sb-ranking_salas">
-        <span class="si-icon">⭐</span> Ranking Aulas
-      </button>
-      <button class="sidebar-item" onclick="showTab('ranking_users')" id="sb-ranking_users">
-        <span class="si-icon">🏆</span> Ranking Usuarios
-      </button>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-section-label">Sistema</div>
-      <button class="sidebar-item" onclick="showTab('usuarios')" id="sb-usuarios">
-        <span class="si-icon">👥</span> Usuarios
-      </button>
-    </div>
-
-    <div class="sidebar-footer">
-      <a href="login.html" class="sidebar-item">
-        <span class="si-icon">🚪</span> Cerrar sesión
+      <a href="admin.html" class="sidebar-logo">
+        <div class="logo-mark">SR</div>
+        <div>
+          <div class="sidebar-logo-text">StudyRoom FIUBA</div>
+          <div class="sidebar-logo-sub"><span class="admin-tag">ADMIN</span></div>
+        </div>
       </a>
-    </div>
-  </aside>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <div class="page-content">
+      <nav class="sidebar-section" aria-label="admin-options">
+        <div class="sidebar-section-label">Gestión</div>
+        <button type="button" class="sidebar-item active" data-tab="aulas">Aulas</button>
+        <button type="button" class="sidebar-item" data-tab="usuarios">Usuarios</button>
+        <button type="button" class="sidebar-item" data-tab="reservas">Reservas</button>
+        <button type="button" class="sidebar-item" data-tab="objetos"> Objetos</button>
 
-    <div class="topbar">
-      <div class="topbar-title" id="admin-page-title">Reservas</div>
-      <div class="topbar-right">
-        <button class="btn-primary" id="btn-accion-principal" onclick="abrirModal('reserva')" style="font-size:12px;padding:7px 14px;">
-          + Nueva reserva
-        </button>
-        <div class="user-chip">
-          <div class="user-avatar" style="background:var(--naranja);color:var(--azul);">AD</div>
-          <span class="user-name">Administrador</span>
-        </div>
-      </div>
-    </div>
+        <div class="sidebar-section-label">Ranking</div>
+        <button type="button" class="sidebar-item" data-tab="ranking-aulas">Aulas</button>
+        <button type="button" class="sidebar-item" data-tab="ranking-usuarios">Usuarios</button>
+      </nav>
 
-    <div class="main-area">
+      <nav class="sidebar-footer">
+        <button type="button" class="sidebar-item" data-tab="perfil"> Perfil</button>
+        <button type="button" class="sidebar-item" data-tab="sobre-la-pagina"> Sobre la Página</button>
+        <a href="login.html" class="sidebar-item"> Cerrar sesión</a>
+      </nav>
 
-      <!-- Stats siempre visibles -->
-      <div class="admin-stats">
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--azul);" id="as-reservas">—</div>
-          <div class="stat-label">Reservas activas</div>
-          <div class="stat-delta delta-up" id="as-reservas-delta"></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--naranja);" id="as-pendientes">—</div>
-          <div class="stat-label">Pendientes</div>
-          <div class="stat-delta delta-warn">Requieren acción</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--ok);" id="as-salas">—</div>
-          <div class="stat-label">Salas totales</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" style="color:var(--error);" id="as-mant">—</div>
-          <div class="stat-label">En mantenimiento</div>
-        </div>
-      </div>
+    </aside>
 
-      <!-- TAB: RESERVAS -->
-      <div class="tab-content active-tab-content" id="tab-reservas">
-        <div class="table-card">
-          <div class="table-head">
-            <div class="table-head-title">Reservas activas</div>
-            <div class="table-head-actions">
-              <select class="filter-input" id="filtro-estado-res" onchange="filtrarReservas()">
-                <option value="todos">Todos los estados</option>
-                <option value="pendiente">Pendiente</option>
-                <option value="en curso">En curso</option>
-                <option value="finalizada">Finalizada</option>
-              </select>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table class="tbl">
-              <thead>
-                <tr>
-                  <th>ID</th><th>Estudiante</th><th>Sala</th>
-                  <th>Inicio</th><th>Fin</th><th>Puntaje</th>
-                  <th>Estado</th><th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-reservas"></tbody>
-            </table>
+    <main class="page-content">
+
+      <header class="topbar">
+        <h1 class="topbar-title" id="admin-page-title">Aulas</h1>
+
+        <div class="topbar-right">
+          <div class="user-chip">
+            <div class="user-avatar">AD</div>
+            <span class="user-name">Administrador</span>
           </div>
         </div>
-      </div>
 
-      <!-- TAB: SALAS -->
-      <div class="tab-content" id="tab-salas">
-        <div class="table-card">
-          <div class="table-head">
-            <div class="table-head-title">Estado de salas</div>
-            <button class="btn-primary btn-sm" onclick="abrirModal('sala')">+ Nueva sala</button>
-          </div>
-          <div class="table-scroll">
-            <table class="tbl">
-              <thead>
-                <tr><th>Sala</th><th>Tipo</th><th>Piso</th><th>Cap.</th><th>Equipamiento</th><th>Estado</th><th>Acciones</th></tr>
-              </thead>
-              <tbody id="tbody-salas"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      </header>
 
-      <!-- TAB: RANKING AULAS -->
-      <div class="tab-content" id="tab-ranking_salas">
-        <div class="table-card">
-          <div class="table-head">
-            <div class="table-head-title">⭐ Ranking de Aulas</div>
-            <span style="font-size:11px;color:var(--text-muted);">Ordenado por calificación promedio</span>
-          </div>
-          <div class="table-scroll">
-            <table class="tbl">
-              <thead>
-                <tr><th>#</th><th>Sala</th><th>Estrellas</th><th>Promedio</th><th>Calificaciones</th><th>Reservas</th><th>Estado</th></tr>
-              </thead>
-              <tbody id="tbody-ranking-salas"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+      <div class="main-area" id="dinamic-content-root"> </div>
 
-      <!-- TAB: RANKING USUARIOS -->
-      <div class="tab-content" id="tab-ranking_users">
-        <div class="table-card">
-          <div class="table-head">
-            <div class="table-head-title">🏆 Ranking de Usuarios</div>
-            <span style="font-size:11px;color:var(--text-muted);">≥150 = PREMIUM · ≥80 = NORMAL · &lt;80 = RESTRINGIDO</span>
-          </div>
-          <div class="table-scroll">
-            <table class="tbl">
-              <thead>
-                <tr><th>Pos.</th><th>Nombre</th><th>Usuario</th><th>Puntaje</th><th>Nivel</th><th>Reservas</th><th>Ajustar</th></tr>
-              </thead>
-              <tbody id="tbody-ranking-users"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB: USUARIOS -->
-      <div class="tab-content" id="tab-usuarios">
-        <div class="table-card">
-          <div class="table-head">
-            <div class="table-head-title">👥 Usuarios registrados</div>
-          </div>
-          <div class="table-scroll">
-            <table class="tbl">
-              <thead>
-                <tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Puntaje</th><th>Nivel</th></tr>
-              </thead>
-              <tbody id="tbody-usuarios"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    </main>
   </div>
-</div>
 
-<!-- MODAL GENÉRICO -->
-<div class="modal-overlay" id="modal-overlay" onclick="cerrarModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
+  <dialog id="modal-generico" class="modal-card">
+
     <div class="modal-header">
-      <div class="modal-title" id="modal-title">Nueva sala</div>
-      <button class="modal-close" onclick="cerrarModal()">✕</button>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <button type="button" class="modal-close" data-action="cerrar-modal">✕</button> 
     </div>
-    <div class="modal-body" id="modal-body"></div>
-  </div>
-</div>
 
-<div class="toast" id="toast"></div>
+    <form class="modal-form" id="modal-form" method="dialog">
+    
+    <div id="modal-info-contextual" class="modal-info"></div>
+    
+    <div id="modal-fields-container"></div>
+    
+    <div class="modal-actions">
+      <button type="button" data-action="cerrar-modal" class="btn-secondary">Cancelar</button>
+      <button type="submit" id="modal-submit-btn" class="btn-primary">Confirmar</button>
+    </div>
 
-<script src="js/api.js"></script>
-<script src="js/admin.js"></script>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script type="module" src="js/main-admin.js"></script>
 </body>
 </html>

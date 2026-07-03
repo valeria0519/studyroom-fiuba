@@ -1,116 +1,473 @@
-/* ============================================================
-ADMIN.CSS — Panel admin con layout sidebar + contenido
-(reutiliza el mismo sidebar de shared.css)
-============================================================ */
+/* CSS para Panel de Administración - StudyRoom FIUBA */
 
-/* Admin sidebar con acento naranja */
-.sidebar-admin .logo-mark { background: var(--naranja); color: var(--azul); }
-.sidebar-admin .sidebar-item.active { color: var(--naranja); background: rgba(245,158,11,0.1); border-left-color: var(--naranja); }
-.admin-tag {
-  font-size: 9px;
-  background: rgba(245,158,11,0.12);
-  color: var(--naranja);
-  padding: 2px 8px;
-  border-radius: 20px;
-  font-family: 'DM Mono', monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* ==========================================================================
+   VARIABLES DE COLOR Y TIPOGRAFÍA (:root)
+   --------------------------------------------------------------------------
+   El selector :root representa la raíz del documento (el elemento <html>). 
+   Aquí se definen variables globales (Custom Properties) que facilitan mantener 
+   la consistencia visual de la app y realizar cambios de diseño centralizados.
+   ==========================================================================
+*/
+:root {
+  /* Variables de colores para fondos y textos generales */
+  --bg-main: #f4f7fc;
+  --bg-sidebar: #1a233a;
+  --bg-sidebar-active: #232d4b;
+  --text-main: #333333;
+  --text-muted: #8a94a6;
+  --text-light: #ffffff;
+  
+  /* Colores de acento: se usan para destacar elementos o estados específicos */
+  --color-primary: #0f52ba;        /* Azul principal de botones */
+  --color-primary-hover: #0d469f;  /* Tono más oscuro al pasar el cursor */
+  --color-accent-yellow: #f5a623;  /* Fondo de avatar / logo SR */
+  --color-accent-orange: #ff9f43;  /* Usado para estados "Pendientes" */
+  --color-accent-green: #10ac84;   /* Usado para "Salas totales" */
+  --color-accent-red: #ee5253;     /* Usado para "En mantenimiento" */
+  
+  /* Bordes, Sombras y Radio de curvatura (Border Radius) */
+  --border-color: #e4e8f0;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04); /* Sombra sutil para tarjetas */
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05); /* Sombra más pronunciada para modales */
+  --radius: 8px; /* Redondeado estándar para consistencia en la interfaz */
 }
 
-/* Layout interno del admin: sidebar usa el de shared, contenido acá */
-.admin-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 1.5rem;
+/* ==========================================================================
+   RESET BASE
+   --------------------------------------------------------------------------
+   Limpia las propiedades por defecto de los navegadores para asegurar que el
+   diseño se renderice de forma idéntica en cualquier plataforma.
+   ==========================================================================
+*/
+
+/* El selector universal * aplica a todos los elementos del DOM */
+*, *::before, *::after {
+  /* box-sizing: border-box hace que el padding y los bordes se incluyan dentro del 
+     ancho y alto total asignado al elemento, evitando que se deforme el layout */
+  box-sizing: border-box;
+  /* Resetea márgenes y espaciados internos predeterminados a cero */
+  margin: 0;
+  padding: 0;
 }
 
-.stat-delta { font-size: 11px; margin-top: 4px; }
-.delta-up   { color: var(--ok);      }
-.delta-warn { color: var(--naranja); }
-
-/* Tabs */
-.tab-content { display: none; }
-.tab-content.active-tab-content { display: block; animation: fadeUp 0.2s ease both; }
-
-/* Tabla */
-.table-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+body {
+  /* Define una pila de fuentes sans-serif del sistema para máxima velocidad de carga */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Aplica las variables declaradas previamente en :root */
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  /* Fuerza al body a ocupar exactamente el 100% de la altura visible del navegador */
+  height: 100vh;
+  /* Oculta las barras de desplazamiento globales; el scroll se maneja de forma interna */
   overflow: hidden;
-  margin-bottom: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 
-.table-head {
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   --------------------------------------------------------------------------
+   Establece la grilla o distribución macro de la aplicación.
+   ==========================================================================
+*/
+.app-layout {
+  /* Activa Flexbox. Al no especificar flex-direction, los elementos se alinean horizontalmente 
+     (colocando la barra lateral al lado del contenedor principal de contenido) */
   display: flex;
+  height: 100vh;
+  width: 100vw; /* Asegura que cubra la totalidad del ancho de la pantalla */
+}
+
+/* --- BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+  width: 260px; /* Ancho fijo para el menú de navegación */
+  background-color: var(--bg-sidebar);
+  color: var(--text-light);
+  display: flex;
+  /* flex-direction: column cambia el flujo a vertical (los hijos se apilan hacia abajo) */
+  flex-direction: column;
+  /* Distribuye los elementos empujando el primero al tope y el último al fondo */
   justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  padding: 24px 0;
+  /* Evita que la barra lateral se encoja si el contenido central requiere más espacio */
+  flex-shrink: 0;
 }
 
-.table-head-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 0.9rem;
+.sidebar-logo {
+  display: flex;
+  align-items: center; /* Alinea el logo y el texto verticalmente en su centro */
+  gap: 12px; /* Espaciado automático de 12px entre los hijos directos */
+  padding: 0 24px 30px 24px;
+  text-decoration: none; /* Remueve el subrayado típico de las etiquetas <a> */
+  color: var(--text-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Línea divisoria semi-transparente */
+}
+
+.logo-mark {
+  background-color: var(--color-accent-yellow);
+  color: #1a233a;
   font-weight: 700;
-  color: var(--text-dark);
+  font-size: 14pt;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center; /* (Explicado en línea 96) */
+  justify-content: center; /* Centra el texto 'SR' horizontalmente dentro del cuadro */
+  border-radius: 6px;
 }
 
-.table-head-actions { display: flex; gap: 8px; align-items: center; }
-.table-scroll { overflow-x: auto; }
+.sidebar-logo-text {
+  font-weight: 600;
+  font-size: 11pt;
+  letter-spacing: 0.5px; /* Separa levemente los caracteres para mejorar legibilidad */
+}
 
-.tbl { width: 100%; border-collapse: collapse; }
+.sidebar-logo-sub {
+  margin-top: 2px;
+}
 
-.tbl th {
-  font-size: 10px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  font-family: 'DM Mono', monospace;
+.admin-tag {
+  font-size: 8pt;
+  /* Usa formato RGBA para darle transparencia (0.2) al fondo manteniendo el color base */
+  background-color: rgba(245, 166, 35, 0.2);
+  color: var(--color-accent-yellow);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.sidebar-section {
+  display: flex; /* (Explicado en línea 74) */
+  flex-direction: column; /* (Explicado en línea 83) */
+  gap: 4px; /* (Explicado en línea 97) */
+  padding: 24px 12px;
+  /* flex-grow: 1 le permite a esta sección expandirse para ocupar todo el espacio 
+     vertical sobrante, empujando al footer hacia el extremo inferior */
+  flex-grow: 1;
+}
+
+.sidebar-section-label {
+  font-size: 8.5pt;
+  text-transform: uppercase; /* Convierte automáticamente el texto a mayúsculas */
+  letter-spacing: 1px; /* (Explicado en línea 110) */
+  color: rgba(255, 255, 255, 0.3);
+  padding-left: 12px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.sidebar-item {
+  background: none; /* Remueve el fondo gris por defecto de las etiquetas <button> */
+  border: none;     /* Remueve el borde por defecto de los botones */
+  color: rgba(255, 255, 255, 0.6);
+  text-align: left; /* Alinea el texto a la izquierda dentro del botón */
+  padding: 12px 16px;
+  font-size: 10pt;
   font-weight: 500;
-  padding: 9px 14px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-  white-space: nowrap;
+  cursor: pointer; /* Cambia el cursor a "mano" al pasar por encima */
+  border-radius: var(--radius); /* (Explicado en línea 40) */
+  /* Genera una animación suave cuando cambian el color y el fondo por transiciones CSS */
+  transition: all 0.2s ease;
+  display: flex; /* (Explicado en línea 74) */
+  align-items: center; /* (Explicado en línea 96) */
+  text-decoration: none; /* (Explicado en línea 98) */
 }
 
-.tbl td {
-  font-size: 12.5px;
-  color: var(--text-mid);
-  padding: 10px 14px;
-  border-bottom: 1px solid #F1F5F9;
-  vertical-align: middle;
+.sidebar-item:hover {
+  /* Modifica el estilo visual cuando el usuario posiciona el ratón sobre el botón */
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-light);
 }
 
-.tbl tbody tr:last-child td { border-bottom: none; }
-.tbl tbody tr:hover td { background: #F8FAFC; }
-.tbl td.mono { font-family: 'DM Mono', monospace; font-size: 11px; }
-.tbl td.bold { color: var(--text-dark); font-weight: 500; }
-
-/* Botones en tabla */
-.action-btn {
-  font-size: 11px;
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text-mid);
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.15s;
-  white-space: nowrap;
+/* Estado Activo en Sidebar */
+.sidebar-item.active {
+  /* Sobrescribe los estilos normales cuando el botón tiene la clase .active mediante JS */
+  background-color: var(--bg-sidebar-active);
+  color: var(--color-accent-yellow);
+  font-weight: 600;
 }
 
-.action-btn:hover { border-color: var(--azul); color: var(--azul); background: var(--azul-light); }
-.action-btn.danger:hover { border-color: var(--error); color: var(--error); background: var(--error-light); }
-.action-btn.approve:hover { border-color: var(--ok); color: var(--ok); background: var(--ok-light); }
-.action-group { display: flex; gap: 6px; }
-.btn-sm { font-size: 12px !important; padding: 6px 14px !important; }
+.sidebar-footer {
+  padding: 0 12px;
+  display: flex; /* (Explicado en línea 74) */
+  flex-direction: column; /* (Explicado en línea 83) */
+  gap: 4px; /* (Explicado en línea 97) */
+  border-top: 1px solid rgba(255, 255, 255, 0.08); /* (Explicado en línea 99) */
+  padding-top: 16px;
+}
 
-@media (max-width: 900px) {
-  .admin-stats { grid-template-columns: repeat(2, 1fr); }
+/* ==========================================================================
+   CONTENIDO PRINCIPAL (PAGE CONTENT)
+   --------------------------------------------------------------------------
+   Maneja la sección derecha de la pantalla (Título, Perfil y Vistas).
+   ==========================================================================
+*/
+.page-content {
+  flex-grow: 1; /* (Explicado en línea 133) */
+  display: flex; /* (Explicado en línea 74) */
+  flex-direction: column; /* (Explicado en línea 83) */
+  overflow: hidden; /* (Explicado en línea 67) */
+}
+
+/* Barra Superior (Topbar) */
+.topbar {
+  background-color: var(--text-light);
+  height: 70px;
+  display: flex; /* (Explicado en línea 74) */
+  align-items: center; /* (Explicado en línea 96) */
+  justify-content: space-between; /* (Explicado en línea 85) */
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0; /* (Explicado en línea 87) */
+}
+
+.topbar-title {
+  font-size: 16pt;
+  font-weight: 700;
+  color: #111827;
+}
+
+.topbar-right {
+  display: flex; /* (Explicado en línea 74) */
+  align-items: center; /* (Explicado en línea 96) */
+  gap: 16px; /* (Explicado en línea 97) */
+}
+
+.user-chip {
+  display: flex; /* (Explicado en línea 74) */
+  align-items: center; /* (Explicado en línea 96) */
+  gap: 10px; /* (Explicado en línea 97) */
+}
+
+.user-avatar {
+  background-color: var(--color-accent-yellow);
+  color: #1a233a;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%; /* Transforma un contenedor cuadrado en un círculo perfecto */
+  display: flex; /* (Explicado en línea 74) */
+  align-items: center; /* (Explicado en línea 96) */
+  justify-content: center; /* (Explicado en línea 106) */
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+.user-name {
+  font-size: 10pt;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+/* Área de contenido dinámico */
+.main-area {
+  padding: 32px;
+  /* overflow-y: auto agrega barras de scroll vertical automáticamente solo si el contenido 
+     inyectado por JS supera el tamaño disponible de la pantalla */
+  overflow-y: auto;
+  flex-grow: 1; /* (Explicado en línea 133) */
+}
+
+/* ==========================================================================
+   COMPONENTES INTERNOS (Para inyectar en #dinamic-content-root)
+   --------------------------------------------------------------------------
+   Estilos preparados para dar forma al HTML generado asíncronamente.
+   ==========================================================================
+*/
+
+/* Contenedor de Métricas/Tarjetas */
+.stats-grid {
+  /* Activa la distribución por Rejilla (Grid Layout) de CSS */
+  display: grid;
+  /* Divide la fila en 4 columnas idénticas; cada una ocupa 1 fracción (1fr) del espacio disponible */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px; /* Espaciado tanto vertical como horizontal entre tarjetas de la rejilla */
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background-color: var(--text-light);
+  border-radius: var(--radius); /* (Explicado en línea 40) */
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  /* Define un borde base superior de 4 píxeles de grosor */
+  border-top: 4px solid var(--border-color);
+  display: flex; /* (Explicado en línea 74) */
+  flex-direction: column; /* (Explicado en línea 83) */
+  gap: 6px; /* (Explicado en línea 97) */
+}
+
+/* Selectores específicos combinados: cambian el color del borde superior según la clase secundaria */
+.stat-card.blue { border-top-color: var(--color-primary); }
+.stat-card.orange { border-top-color: var(--color-accent-orange); }
+.stat-card.green { border-top-color: var(--color-accent-green); }
+.stat-card.red { border-top-color: var(--color-accent-red); }
+
+.stat-label {
+  font-size: 8.5pt;
+  text-transform: uppercase; /* (Explicado en línea 139) */
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px; /* (Explicado en línea 110) */
+}
+
+.stat-value {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #111827;
+}
+
+.stat-subtext {
+  font-size: 9pt;
+  color: var(--color-accent-orange);
+  font-weight: 500;
+}
+
+/* Botones Generales */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--text-light);
+  border: none; /* (Explicado en línea 148) */
+  padding: 10px 18px;
+  border-radius: var(--radius); /* (Explicado en línea 40) */
+  font-size: 9.5pt;
+  font-weight: 600;
+  cursor: pointer; /* (Explicado en línea 153) */
+  transition: background-color 0.2s ease; /* (Explicado en línea 155) */
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background-color: transparent; /* Fondo invisible */
+  border: 1px solid var(--border-color);
+  color: #4b5563;
+  padding: 10px 18px;
+  border-radius: var(--radius); /* (Explicado en línea 40) */
+  font-size: 9.5pt;
+  font-weight: 500;
+  cursor: pointer; /* (Explicado en línea 153) */
+  transition: all 0.2s ease; /* (Explicado en línea 155) */
+}
+
+.btn-secondary:hover {
+  background-color: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* Estructura de Tabla y Sección de Datos */
+.data-section {
+  background-color: var(--text-light);
+  border-radius: var(--radius); /* (Explicado en línea 40) */
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+
+.data-header {
+  display: flex; /* (Explicado en línea 74) */
+  justify-content: space-between; /* (Explicado en línea 85) */
+  align-items: center; /* (Explicado en línea 96) */
+  margin-bottom: 20px;
+}
+
+.data-title {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #111827;
+}
+
+.select-filter {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: #fafafa;
+  font-size: 9.5pt;
+  color: #4b5563;
+  /* Desactiva el recuadro de enfoque por defecto azulado que ponen los navegadores */
+  outline: none; 
+}
+
+/* Tablas */
+.data-table {
+  width: 100%;
+  /* fusiona los bordes dobles de las celdas en uno solo */
+  border-collapse: collapse;
+  text-align: left; /* (Explicado en línea 149) */
+}
+
+.data-table th {
+  font-size: 8.5pt;
+  text-transform: uppercase; /* (Explicado en línea 139) */
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px; /* (Explicado en línea 110) */
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+  padding: 14px 16px;
+  font-size: 10pt;
+  color: #4b5563;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Pseudo-clase :last-child aplicada a filas de la tabla */
+.data-table tr:last-child td {
+  /* Quita el borde de separación a la última fila para que no choque feo con el fondo de la tarjeta */
+  border-bottom: none;
+}
+
+/* Modales nativos (<dialog>) */
+.modal-card {
+  border: none; /* (Explicado en línea 148) */
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* (Explicado en línea 41) */
+  padding: 24px;
+  width: 100%;
+  max-width: 500px; /* Evita que el modal se estire infinitamente en pantallas anchas */
+  /* Al usarse en un elemento de posición absoluta o <dialog>, centra el cuadro en la pantalla */
+  margin: auto;
+  outline: none; /* (Explicado en línea 320) */
+}
+
+/* Pseudo-elemento ::backdrop */
+.modal-card::backdrop {
+  /* Permite dar estilo a la capa oscura de fondo "detrás" del cuadro de diálogo abierto */
+  background-color: rgba(17, 24, 39, 0.4);
+  /* Difumina los elementos que están por debajo para dar un efecto moderno de profundidad */
+  backdrop-filter: blur(2px);
+}
+
+.modal-header {
+  display: flex; /* (Explicado en línea 74) */
+  justify-content: space-between; /* (Explicado en línea 85) */
+  align-items: center; /* (Explicado en línea 96) */
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #111827;
+}
+
+.modal-close {
+  background: none; /* (Explicado en línea 147) */
+  border: none;     /* (Explicado en línea 148) */
+  font-size: 14pt;
+  color: var(--text-muted);
+  cursor: pointer;  /* (Explicado en línea 153) */
+}
+
+.modal-form {
+  display: flex; /* (Explicado en línea 74) */
+  flex-direction: column; /* (Explicado en línea 83) */
+  gap: 16px; /* (Explicado en línea 97) */
+}
+
+.modal-actions {
+  display: flex; /* (Explicado en línea 74) */
+  justify-content: flex-end; /* Alinea los botones de confirmación del modal hacia la derecha */
+  gap: 12px; /* (Explicado en línea 97) */
+  margin-top: 12px;
 }

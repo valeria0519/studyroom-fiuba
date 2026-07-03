@@ -15,6 +15,8 @@ router.get('/', async (req, res) => {
     const { rows } = await db.query(`
       SELECT
         r.id,
+        r.id_usuario,
+        r.id_salon,
         r.estado,
         r.fecha_hora_inicio,
         r.fecha_hora_fin,
@@ -124,6 +126,38 @@ router.post('/', async (req, res) => {
     res.status(500).json({ error: 'Error al crear reserva' });
   } finally {
     client.release();
+  }
+});
+
+// PUT /api/reservas/:id - actualizacion administrativa de reserva
+router.put('/:id', async (req, res) => {
+  const { id_usuario, id_salon, fecha_hora_inicio, fecha_hora_fin, estado = 'pendiente' } = req.body;
+  const estadosValidos = ['pendiente', 'en curso', 'finalizada', 'cancelada'];
+
+  if (!id_usuario || !id_salon || !fecha_hora_inicio || !fecha_hora_fin) {
+    return res.status(400).json({ error: 'Faltan campos obligatorios' });
+  }
+  if (!estadosValidos.includes(estado)) {
+    return res.status(400).json({ error: 'Estado invalido' });
+  }
+
+  try {
+    const { rows } = await db.query(`
+      UPDATE reservas
+      SET id_usuario = $1,
+          id_salon = $2,
+          fecha_hora_inicio = $3,
+          fecha_hora_fin = $4,
+          estado = $5
+      WHERE id = $6
+      RETURNING id
+    `, [id_usuario, id_salon, fecha_hora_inicio, fecha_hora_fin, estado, req.params.id]);
+
+    if (!rows.length) return res.status(404).json({ error: 'Reserva no encontrada' });
+    res.json({ message: 'Reserva actualizada correctamente' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Error al actualizar reserva' });
   }
 });
 

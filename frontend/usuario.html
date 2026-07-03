@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyRoom FIUBA - Panel estudiante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/usuario.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar sidebar-usuario">
+      <a href="usuario.html" class="sidebar-logo">
+        <div class="logo-mark">SR</div>
+        <div>
+          <div class="sidebar-logo-text">StudyRoom FIUBA</div>
+          <div class="sidebar-logo-sub">Sistema de reservas</div>
+        </div>
+      </a>
+
+      <nav class="sidebar-section" aria-label="Navegacion estudiante">
+        <div class="sidebar-section-label">Navegacion</div>
+        <button type="button" class="sidebar-item active" data-tab="salas">Salas disponibles</button>
+        <button type="button" class="sidebar-item" data-tab="reserva">Nueva reserva</button>
+        <button type="button" class="sidebar-item" data-tab="mis-reservas">Mis reservas</button>
+        <button type="button" class="sidebar-item" data-tab="perfil">Mi perfil</button>
+      </nav>
+
+      <div class="sidebar-puntaje">
+        <div>
+          <div class="puntaje-label">Tu puntaje</div>
+          <span class="puntaje-badge" id="sidebar-puntaje">- pts</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-footer">
+        <a href="login.html" class="sidebar-item"><span class="si-icon">X</span> Cerrar sesion</a>
+      </nav>
+    </aside>
+
+    <main class="page-content">
+      <header class="topbar">
+        <div class="topbar-title" id="usuario-page-title">Salas disponibles</div>
+        <div class="topbar-right">
+          <button type="button" class="user-chip" data-tab="perfil">
+            <div class="user-avatar" id="topbar-avatar">U</div>
+            <span class="user-name" id="topbar-nombre">Usuario</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="main-area" id="usuario-content-root"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script type="module" src="js/main-usuario.js"></script>
+</body>
+</html>
